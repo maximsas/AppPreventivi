@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mMzxeqEMILsTAXYmGPzJtqs6Tn8mtgcdZNC0EVTfOHU=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-/qvfMJdw7SS7oxpUZ4Ns3Iz2OccFryfVK1hbBBu4Uns=' 'sha256-JJyvMvP0vGbo+DCohd4XEru2qFv9PfgmMGLgjG6Dojw=' 'sha256-1bO7yFRrCJHAG33eYGpg5EUEONX1XvcNQqGv+lFGCUk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://photon.komoot.io; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mMzxeqEMILsTAXYmGPzJtqs6Tn8mtgcdZNC0EVTfOHU=' 'sha256-W1eZ5vjGgGYyB6xbQu4U7tKkBvp69I9QwVTwwLFWaUY=' 'sha256-/qvfMJdw7SS7oxpUZ4Ns3Iz2OccFryfVK1hbBBu4Uns=' 'sha256-qT7bz2TnQtwggZw/DiZayMaBc+4IyhUFlUUAUo3JlRU=' 'sha256-1bO7yFRrCJHAG33eYGpg5EUEONX1XvcNQqGv+lFGCUk='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://photon.komoot.io; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Preventivi Radicare</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -826,7 +826,7 @@ function makeCards(d,PX){const p=new window.jspdf.jsPDF({unit:"mm",format:"a4"})
  F("normal",9,TX);const bl=bx.map(b=>b[1].flatMap(l=>p.splitTextToSize(l,pw-8))),bh=8.5+Math.max(...bl.map(l=>l.length))*4.2;need(bh+5);y+=4;
  bx.forEach((b,i)=>{const x=M+i*(pw+5);p.setFillColor(246,249,246);p.roundedRect(x,y,pw,bh,2,2,"F");F("bold",7.8,MUT);p.text(b[0],x+4,y+5.2);F("normal",9,TX);bl[i].forEach((l,j)=>p.text(l,x+4,y+9.8+j*4.2))});y+=bh;
  // ---- regime fiscale
- if(!(d.iva>0)){y+=3;F("normal",9,TX);const rf=p.splitTextToSize("Prestazione in regime forfettario (art. 1, commi 54-89, L. 190/2014): IVA non applicata, importo non soggetto a ritenuta d\u2019acconto.",CW-8),rh=8.5+rf.length*4.2;need(rh);p.setFillColor(246,249,246);p.roundedRect(M,y,CW,rh,2,2,"F");F("bold",7.8,MUT);p.text("REGIME FISCALE",M+4,y+5.2);F("normal",9,TX);rf.forEach((l,j)=>p.text(l,M+4,y+9.8+j*4.2));y+=rh}
+ if(!(d.iva>0)){y+=3;F("normal",9,TX);const rf=p.splitTextToSize("Regime forfettario (art. 1, commi 54-89, L. 190/2014): IVA non applicata, nessuna ritenuta d\u2019acconto. Il prezzo \u00e8 finale e comprende imposte, contributi previdenziali e marca da bollo.",CW-8),rh=8.5+rf.length*4.2;need(rh);p.setFillColor(246,249,246);p.roundedRect(M,y,CW,rh,2,2,"F");F("bold",7.8,MUT);p.text("REGIME FISCALE",M+4,y+5.2);F("normal",9,TX);rf.forEach((l,j)=>p.text(l,M+4,y+9.8+j*4.2));y+=rh}
  // ---- note e prescrizioni
  if(d.note){H2("Note");para(d.note,10,INK)}
  F("normal",9,TX);const ph=14+CL.reduce((t,c)=>t+p.splitTextToSize(c,CW-5).length*9*.3528*1.45+1.5,0);need(ph);H2("Prescrizioni conclusive");CL.forEach((c,i)=>{need(6);F("bold",9,GRN);p.text((i+1)+".",M,y+3.2);para(c,9,TX,"normal",M+5,CW-5);y+=1.5});
